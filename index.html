@@ -48,6 +48,8 @@
             font-family: 'Inter', sans-serif;
             touch-action: manipulation;
             -webkit-text-size-adjust: 100%;
+            -webkit-user-select: none;
+            user-select: none;
             background-image:
                 radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.055) 0%, transparent 55%),
                 radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.025) 0%, transparent 40%),
@@ -76,6 +78,10 @@
         }
         button, input, select {
             touch-action: manipulation;
+        }
+        input {
+            -webkit-user-select: text;
+            user-select: text;
         }
         ::-webkit-scrollbar {
             width: 7px;
@@ -125,7 +131,7 @@
         .stat { padding: 0 0.5rem; }
         .stat + .stat { border-left: 1px solid #1f1f1f; }
 
-        /* Tarjetas de recursos (las informativas ya no se mueven) */
+        /* Tarjetas de recursos */
         .card-elevate:hover {
             transform: translateY(-2px);
             border-color: #525252;
@@ -137,7 +143,7 @@
         a.bg-white:hover, button.bg-white:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(255,255,255,0.35); }
         a.bg-white:active, button.bg-white:active { transform: translateY(0); }
 
-        /* Navegación de la landing: subrayado al pasar el cursor */
+        /* Navegación de la landing */
         #landing-page header nav a { position: relative; }
         #landing-page header nav a::after {
             content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
@@ -153,11 +159,36 @@
             background-repeat: no-repeat; background-position: right 1rem center;
         }
 
-        /* Entradas de pantalla (solo al abrir modal o cambiar de vista) */
+        /* Entradas de pantalla */
         @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
         @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
         .modal-card { animation: pop-in .18s ease-out; }
         #main-panel:not(.hidden), #landing-page:not(.hidden) { animation: fade-in .25s ease-out; }
+
+        /* ===== Ronda 2 ===== */
+        .icon-tile { background-image: linear-gradient(180deg, #1f1f1f, #101010); box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); }
+        .meta { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+        .meta span { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: #101010; border: 1px solid #222; color: #d4d4d4; }
+        .meta b { font-weight: 500; color: #737373; margin-right: 4px; }
+
+        .chip-count { font-size: 10px; font-weight: 600; padding: 0 6px; margin-left: 6px; border-radius: 9999px; background: #1f1f1f; color: #a3a3a3; }
+        .chip-active .chip-count { background: rgba(0,0,0,0.12); color: #000; }
+
+        .kbd-hint { display: none; position: absolute; right: 0.875rem; top: 50%; transform: translateY(-50%); pointer-events: none;
+            font: 500 11px 'Inter', sans-serif; color: #737373; border: 1px solid #333; border-radius: 6px; padding: 1px 7px; background: #121212; }
+        @media (min-width: 640px) { #search-input:placeholder-shown ~ .kbd-hint { display: inline-flex; } }
+
+        .step-n { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; border-radius: 9999px;
+            border: 1px solid #333; background: #121212; color: #fff; font: 700 14px 'Rajdhani', sans-serif; }
+
+        .toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 60;
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; border-radius: 0.75rem;
+            background: #171717; border: 1px solid #333; color: #fff; font-size: 0.8125rem; box-shadow: 0 12px 32px -12px #000;
+            opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .shake { animation: shake .28s ease-in-out; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -165,6 +196,7 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-white selection:text-black">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- ================= MODAL DE ACTIVACIÓN DE KEY ================= -->
     <div id="key-modal" onclick="if(event.target === this) closeKeyModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 hidden">
@@ -181,7 +213,7 @@
             <form id="key-form" onsubmit="verifyKey(event)" class="space-y-3.5">
                 <div class="relative">
                     <i class="fa-solid fa-key text-neutral-600 text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="key-input" placeholder="X19-SEC-51-X" required autocomplete="off" autocapitalize="characters" spellcheck="false"
+                    <input type="text" id="key-input" placeholder="X19-SEC-51-X" oninput="this.value=this.value.toUpperCase()" required autocomplete="off" autocapitalize="characters" spellcheck="false"
                         class="w-full bg-black border border-[#333333] rounded-xl pl-10 pr-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white font-mono text-sm tracking-wider transition-all">
                 </div>
 
@@ -220,14 +252,14 @@
                     <a href="#inicio" class="text-white hover:text-neutral-200 transition-colors">Inicio</a>
                     <a href="#secciones" class="hover:text-neutral-200 transition-colors">Secciones</a>
                     <a href="#info" class="hover:text-neutral-200 transition-colors">Información</a>
-                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="hover:text-neutral-200 transition-colors inline-flex items-center gap-1.5">
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" rel="noopener noreferrer" class="hover:text-neutral-200 transition-colors inline-flex items-center gap-1.5">
                         <span>Soporte</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-neutral-500"></i>
                     </a>
                 </nav>
 
                 <div class="md:hidden flex items-center gap-2">
-                    <a href="https://discord.gg/dVCUqShaH" target="_blank" aria-label="Discord" class="w-9 h-9 rounded-xl bg-[#121212] border border-[#262626] text-white flex items-center justify-center">
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="w-9 h-9 rounded-xl bg-[#121212] border border-[#262626] text-white flex items-center justify-center">
                         <i class="fa-brands fa-discord text-sm"></i>
                     </a>
                     <button onclick="openKeyModal()" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold rounded-xl text-xs transition-all">Activar key</button>
@@ -255,7 +287,7 @@
                         <i class="fa-solid fa-key text-xs"></i>
                         <span>Activar mi key</span>
                     </button>
-                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="px-6 py-3 bg-[#121212] hover:bg-[#171717] border border-[#262626] hover:border-neutral-500 text-white font-semibold rounded-xl transition-all text-sm flex items-center gap-2">
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-[#121212] hover:bg-[#171717] border border-[#262626] hover:border-neutral-500 text-white font-semibold rounded-xl transition-all text-sm flex items-center gap-2">
                         <i class="fa-brands fa-discord text-white"></i> Discord
                     </a>
                 </div>
@@ -279,6 +311,22 @@
                 </div>
             </div>
 
+            <!-- CÓMO FUNCIONA -->
+            <ol aria-label="Cómo funciona" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto px-2">
+                <li class="flex items-start gap-3.5">
+                    <span class="step-n">1</span>
+                    <div><h3 class="font-semibold text-white text-sm">Verifica tu key</h3><p class="text-neutral-400 text-xs leading-relaxed mt-1">Introdúcela en el acceso para abrir el catálogo.</p></div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                    <span class="step-n">2</span>
+                    <div><h3 class="font-semibold text-white text-sm">Elige un recurso</h3><p class="text-neutral-400 text-xs leading-relaxed mt-1">Busca por nombre o filtra por categoría.</p></div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                    <span class="step-n">3</span>
+                    <div><h3 class="font-semibold text-white text-sm">Descárgalo</h3><p class="text-neutral-400 text-xs leading-relaxed mt-1">Guarda tus favoritos para volver a ellos rápido.</p></div>
+                </li>
+            </ol>
+
             <!-- CARDS INFO -->
             <div id="secciones" class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="bg-[#0a0a0a]/90 border border-[#262626] p-6 rounded-2xl space-y-3.5">
@@ -286,7 +334,6 @@
                         <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
                             <i class="fa-solid fa-layer-group text-sm"></i>
                         </div>
-                        
                     </div>
                     <h3 class="font-bold text-white text-base">Sistema rápido</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Accede al contenido al instante mediante llaves de activación seguras y verificadas.</p>
@@ -297,7 +344,6 @@
                         <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
                             <i class="fa-solid fa-shield-halved text-sm"></i>
                         </div>
-                        
                     </div>
                     <h3 class="font-bold text-white text-base">Actualizaciones 2026</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Parches y configuraciones optimizadas constantemente para la mejor experiencia.</p>
@@ -308,7 +354,6 @@
                         <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
                             <i class="fa-solid fa-arrow-up-from-bracket text-sm"></i>
                         </div>
-                        
                     </div>
                     <h3 class="font-bold text-white text-base">Soporte directo</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Comunidad activa en Discord para resolver dudas y reportar cualquier novedad.</p>
@@ -343,8 +388,11 @@
         </main>
 
         <!-- FOOTER LANDING -->
-        <footer class="border-t border-[#262626] py-6 text-center text-xs text-neutral-500 font-mono">
-            X19 Cheats © 2026 • Todos los derechos reservados
+        <footer class="border-t border-[#262626] py-6 px-4 text-xs text-neutral-500 font-mono">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span>X19 Cheats © 2026 • Todos los derechos reservados</span>
+                <a href="https://discord.gg/dVCUqShaH" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors"><i class="fa-brands fa-discord"></i> Soporte en Discord</a>
+            </div>
         </footer>
     </div>
 
@@ -367,8 +415,9 @@
                     <button onclick="filterByCategory('all')" class="px-3.5 py-1.5 rounded-xl text-white bg-[#171717] border border-[#262626] hover:border-neutral-500 transition-all">Catálogo</button>
                     <button onclick="filterByCategory('3105')" class="px-3.5 py-1.5 rounded-xl hover:text-white hover:bg-[#121212] transition-all">3105</button>
                     <button onclick="filterByCategory('aimbot')" class="px-3.5 py-1.5 rounded-xl hover:text-white hover:bg-[#121212] transition-all">Aimbot</button>
-                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="px-3.5 py-1.5 rounded-xl hover:text-white hover:bg-[#121212] transition-all">Discord</a>
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl hover:text-white hover:bg-[#121212] transition-all">Discord</a>
                 </nav>
+                <button onclick="logoutPanel()" class="md:hidden px-3.5 py-2 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-white text-xs font-medium rounded-xl transition-all">Salir</button>
             </div>
         </header>
 
@@ -419,6 +468,7 @@
                         <i class="fa-solid fa-magnifying-glass text-neutral-500 text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
                         <input type="text" id="search-input" oninput="handleSearchInput()" placeholder="Buscar por nombre, versión o descripción..."
                             class="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl pl-10 pr-9 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-all">
+                        <kbd class="kbd-hint" aria-hidden="true">/</kbd>
                         <button id="clear-search-btn" type="button" onclick="clearSearch()" aria-label="Limpiar búsqueda" class="hidden text-neutral-500 hover:text-white text-xs absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
@@ -458,14 +508,12 @@
                 <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-1" data-name="3105 ios 26" data-category="3105">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
+                            <div class="icon-tile w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
                                 <i class="fa-solid fa-shield-halved text-base"></i>
                             </div>
                             <div class="space-y-1">
                                 <h4 class="font-bold text-white text-sm tracking-wide uppercase">3105 IOS 26</h4>
-                                <div class="text-xs text-neutral-400">
-                                    <span class="text-neutral-300 font-medium">Dispositivo:</span> iPhone &nbsp; <span class="text-neutral-300 font-medium">Versión:</span> iOS 26 (.ipa)
-                                </div>
+                                <div class="meta"><span><b>Dispositivo</b>iPhone</span><span><b>Versión</b>iOS 26 (.ipa)</span></div>
                                 <p class="text-neutral-500 text-xs pt-0.5">Archivo de configuración y complementos listos para descarga directa.</p>
                             </div>
                         </div>
@@ -475,7 +523,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
                         <div class="flex items-center gap-2">
-                            <a href="https://www.mediafire.com/file/mzjbgp6h9pak9us/3105_ios_26_109.ipa/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                            <a href="https://www.mediafire.com/file/mzjbgp6h9pak9us/3105_ios_26_109.ipa/file" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-download text-[11px]"></i>
                                 <span>Descargar recurso</span>
                             </a>
@@ -491,14 +539,12 @@
                 <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-2" data-name="3105 ios 27" data-category="3105">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
+                            <div class="icon-tile w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
                                 <i class="fa-solid fa-shield-halved text-base"></i>
                             </div>
                             <div class="space-y-1">
                                 <h4 class="font-bold text-white text-sm tracking-wide uppercase">3105 IOS 27</h4>
-                                <div class="text-xs text-neutral-400">
-                                    <span class="text-neutral-300 font-medium">Dispositivo:</span> iPhone &nbsp; <span class="text-neutral-300 font-medium">Versión:</span> iOS 27 (.ipa)
-                                </div>
+                                <div class="meta"><span><b>Dispositivo</b>iPhone</span><span><b>Versión</b>iOS 27 (.ipa)</span></div>
                                 <p class="text-neutral-500 text-xs pt-0.5">Versión actualizada 3105 para dispositivos iOS compatibles.</p>
                             </div>
                         </div>
@@ -508,7 +554,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
                         <div class="flex items-center gap-2">
-                            <a href="https://www.mediafire.com/file/gcjleoxht62rh7i/3105_ios_27.ipa/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                            <a href="https://www.mediafire.com/file/gcjleoxht62rh7i/3105_ios_27.ipa/file" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-download text-[11px]"></i>
                                 <span>Descargar recurso</span>
                             </a>
@@ -524,14 +570,12 @@
                 <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-3" data-name="pecho disimulado" data-category="aimbot">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
+                            <div class="icon-tile w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
                                 <i class="fa-solid fa-crosshairs text-base"></i>
                             </div>
                             <div class="space-y-1">
                                 <h4 class="font-bold text-white text-sm tracking-wide uppercase">PECHO DISIMULADO</h4>
-                                <div class="text-xs text-neutral-400">
-                                    <span class="text-neutral-300 font-medium">Tipo:</span> Patch &nbsp; <span class="text-neutral-300 font-medium">Versión:</span> Todas las versiones
-                                </div>
+                                <div class="meta"><span><b>Tipo</b>Patch</span><span><b>Versión</b>Todas las versiones</span></div>
                                 <p class="text-neutral-500 text-xs pt-0.5">Herramienta de precisión con asistencia al pecho optimizada y discreta.</p>
                             </div>
                         </div>
@@ -541,7 +585,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
                         <div class="flex items-center gap-2">
-                            <a href="https://www.mediafire.com/file/lq9rbfntalhza3y/x19cheats+pecho.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                            <a href="https://www.mediafire.com/file/lq9rbfntalhza3y/x19cheats+pecho.3105/file" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-download text-[11px]"></i>
                                 <span>Descargar recurso</span>
                             </a>
@@ -557,14 +601,12 @@
                 <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-4" data-name="aimbot cuello" data-category="aimbot">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
+                            <div class="icon-tile w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
                                 <i class="fa-solid fa-crosshairs text-base"></i>
                             </div>
                             <div class="space-y-1">
                                 <h4 class="font-bold text-white text-sm tracking-wide uppercase">AIMBOT CUELLO</h4>
-                                <div class="text-xs text-neutral-400">
-                                    <span class="text-neutral-300 font-medium">Tipo:</span> Config &nbsp; <span class="text-neutral-300 font-medium">Versión:</span> Todas las versiones
-                                </div>
+                                <div class="meta"><span><b>Tipo</b>Config</span><span><b>Versión</b>Todas las versiones</span></div>
                                 <p class="text-neutral-500 text-xs pt-0.5">Configuración avanzada enfocada en la zona superior del oponente.</p>
                             </div>
                         </div>
@@ -574,7 +616,7 @@
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
                         <div class="flex items-center gap-2">
-                            <a href="https://www.mediafire.com/file/b2grp3ika85bkrw/x19cheats+cuellox.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                            <a href="https://www.mediafire.com/file/b2grp3ika85bkrw/x19cheats+cuellox.3105/file" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-download text-[11px]"></i>
                                 <span>Descargar recurso</span>
                             </a>
@@ -602,13 +644,51 @@
         </main>
 
         <!-- FOOTER -->
-        <footer class="border-t border-[#262626] py-6 text-center text-xs text-neutral-500 font-mono">
-            X19 Cheats © 2026 • Todos los derechos reservados
+        <footer class="border-t border-[#262626] py-6 px-4 text-xs text-neutral-500 font-mono">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span>X19 Cheats © 2026 • Todos los derechos reservados</span>
+                <a href="https://discord.gg/dVCUqShaH" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors"><i class="fa-brands fa-discord"></i> Soporte en Discord</a>
+            </div>
         </footer>
     </div>
 
-    <!-- SCRIPT DE CONTROL Y VALIDACIÓN DE KEYS CON 50 KEYS NUEVAS + 3 INFINITAS -->
+    <!-- SCRIPT DE CONTROL, VALIDACIÓN DE KEYS Y PROTECCIÓN ANTI-INSPECCIÓN -->
     <script>
+        (function () {
+            document.addEventListener('contextmenu', function (e) {
+                e.preventDefault();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                const key = (e.key || '').toUpperCase();
+                const isF12 = e.key === 'F12' || e.keyCode === 123;
+                const isCtrlShiftDev = (e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key);
+                const isMacDev = e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key);
+                const isViewSourceOrSave = (e.ctrlKey || e.metaKey) && ['U', 'S'].includes(key);
+
+                if (isF12 || isCtrlShiftDev || isMacDev || isViewSourceOrSave) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+
+            let devtoolsBlocked = false;
+            function blockInspection() {
+                if (devtoolsBlocked) return;
+                devtoolsBlocked = true;
+                document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-family:monospace;letter-spacing:.15em;text-align:center;padding:24px;">ACCESO DENEGADO // INSPECCIÓN BLOQUEADA</div>';
+            }
+
+            setInterval(function () {
+                const widthDiff = window.outerWidth - window.innerWidth > 160;
+                const heightDiff = window.outerHeight - window.innerHeight > 160;
+                if (widthDiff || heightDiff) {
+                    blockInspection();
+                }
+            }, 500);
+        })();
+
         const encodedSingleKeys = [
             "MTA5LVNFQy0wMS1Y", "MTA5LVNFQy0wMi1Y", "MTA5LVNFQy0wMy1Y", "MTA5LVNFQy0wNC1Y", "MTA5LVNFQy0wNS1Y",
             "MTA5LVNFQy0wNi1Y", "MTA5LVNFQy0wNy1Y", "MTA5LVNFQy0wOC1Y", "MTA5LVNFQy0wOS1Y", "MTA5LVNFQy0xMC1Y",
@@ -680,7 +760,7 @@
 
         function verifyKey(event) {
             event.preventDefault();
-            const inputVal = document.getElementById('key-input').value.trim();
+            const inputVal = document.getElementById('key-input').value.trim().toUpperCase();
             const errorDiv = document.getElementById('key-error');
             const errorText = document.getElementById('error-text');
 
@@ -698,10 +778,11 @@
                 if (usedKeys.includes(inputVal)) {
                     errorText.textContent = "Esta key ya ha sido utilizada anteriormente.";
                     errorDiv.classList.remove('hidden');
+                    shakeKeyForm();
                 } else {
                     usedKeys.push(inputVal);
                     localStorage.setItem('109_used_keys', JSON.stringify(usedKeys));
-                    document.getElementById('active-plan-label').textContent = "Estándar";
+                    document.getElementById('active-plan-label').textContent = "Gratis";
                     unlockPanel();
                 }
                 return;
@@ -709,6 +790,7 @@
 
             errorText.textContent = "Key inválida o inexistente. Intenta con otra.";
             errorDiv.classList.remove('hidden');
+            shakeKeyForm();
         }
 
         function unlockPanel() {
@@ -719,6 +801,8 @@
             mainPanel.classList.add('flex');
             loadSavedState();
             filterResources();
+            updateChipCounts();
+            showToast('Key verificada');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -775,20 +859,23 @@
             let saved = getSavedResources();
             const icon = btnElement.querySelector('i');
             const text = btnElement.querySelector('span');
+            const isNowSaved = !saved.includes(resId);
 
-            if (saved.includes(resId)) {
+            if (!isNowSaved) {
                 saved = saved.filter(id => id !== resId);
                 icon.className = "fa-regular fa-star text-xs";
                 text.textContent = "Guardar";
                 btnElement.classList.remove('border-white', 'text-white');
             } else {
                 saved.push(resId);
-                icon.className = "fa-solid fa-star text-xs text-white";
+                icon.className = "fa-solid fa-star text-xs text-amber-300";
                 text.textContent = "Guardado";
                 btnElement.classList.add('border-white', 'text-white');
             }
 
             localStorage.setItem('109_saved_resources', JSON.stringify(saved));
+            updateChipCounts();
+            showToast(isNowSaved ? 'Guardado en favoritos' : 'Quitado de guardados');
             if (document.getElementById('device-filter').value === 'saved') {
                 filterResources();
             }
@@ -803,7 +890,7 @@
                 const text = btn.querySelector('span');
 
                 if (saved.includes(resId)) {
-                    icon.className = "fa-solid fa-star text-xs text-white";
+                    icon.className = "fa-solid fa-star text-xs text-amber-300";
                     text.textContent = "Guardado";
                     btn.classList.add('border-white', 'text-white');
                 } else {
@@ -846,6 +933,48 @@
             document.getElementById('resource-count').textContent = visibleCount;
             document.getElementById('empty-state').classList.toggle('hidden', visibleCount > 0);
         }
+
+        // ===== Ronda 2 =====
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+
+        function shakeKeyForm() {
+            const f = document.getElementById('key-form');
+            f.classList.remove('shake');
+            void f.offsetWidth;
+            f.classList.add('shake');
+        }
+
+        function updateChipCounts() {
+            const saved = getSavedResources();
+            const cards = [...document.querySelectorAll('.resource-card')];
+            document.querySelectorAll('.cat-chip').forEach(chip => {
+                const k = chip.getAttribute('data-chip');
+                const n = k === 'all' ? cards.length
+                    : k === 'saved' ? cards.filter(c => saved.includes(c.dataset.id)).length
+                    : cards.filter(c => c.dataset.category === k).length;
+                let b = chip.querySelector('.chip-count');
+                if (!b) { b = document.createElement('span'); b.className = 'chip-count'; chip.appendChild(b); }
+                b.textContent = n;
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const tag = document.activeElement.tagName;
+            const inPanel = !document.getElementById('main-panel').classList.contains('hidden');
+            if (e.key === '/' && inPanel && !/INPUT|TEXTAREA|SELECT/.test(tag)) {
+                e.preventDefault();
+                document.getElementById('search-input').focus();
+            }
+        });
+
+        updateChipCounts();
     </script>
 </body>
 </html>
