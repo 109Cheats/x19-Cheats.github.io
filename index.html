@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_bv32c7bv32c7bv32.jpg">
     <meta property="og:title" content="X19 Cheats | Panel Oficial">
     <meta property="og:description" content="Panel oficial de herramientas y descargas.">
     <meta property="og:image" content="https://109cheats.github.io/Gemini_Generated_Image_p11i58p11i58p11i.jpg">
     <meta property="og:type" content="website">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>X19 Cheats | Panel Oficial</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -89,13 +90,85 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #525252;
         }
+        /* ===== Mejoras de interfaz ===== */
+        html { color-scheme: dark; scroll-padding-top: 5.5rem; }
+        :focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+        input:focus-visible, select:focus-visible { outline: none; }
+
+        /* Estado "en línea": el verde sí comunica algo */
+        .status-dot {
+            display: inline-block; width: 6px; height: 6px; flex-shrink: 0;
+            border-radius: 9999px; background: #4ade80;
+            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16), 0 0 10px rgba(74, 222, 128, 0.55);
+        }
+
+        /* Título con degradado vertical */
+        .title-bw {
+            background: linear-gradient(180deg, #ffffff 35%, #8a8a8a 100%);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.16));
+        }
+
+        /* Hero */
+        .hero-card { position: relative; isolation: isolate; overflow: hidden; }
+        .hero-card::before {
+            content: ""; position: absolute; inset: 0; z-index: -1;
+            background: radial-gradient(60% 70% at 50% 0%, rgba(255,255,255,0.09), transparent 70%);
+        }
+        .hero-card::after {
+            content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px; z-index: -1;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+        }
+        .hero-card h2 { letter-spacing: 0.03em; }
+        .stat { padding: 0 0.5rem; }
+        .stat + .stat { border-left: 1px solid #1f1f1f; }
+
+        /* Tarjetas de recursos (las informativas ya no se mueven) */
+        .card-elevate:hover {
+            transform: translateY(-2px);
+            border-color: #525252;
+            box-shadow: 0 18px 32px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Botones principales */
+        a.bg-white, button.bg-white { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease; }
+        a.bg-white:hover, button.bg-white:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(255,255,255,0.35); }
+        a.bg-white:active, button.bg-white:active { transform: translateY(0); }
+
+        /* Navegación de la landing: subrayado al pasar el cursor */
+        #landing-page header nav a { position: relative; }
+        #landing-page header nav a::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
+            background: #ffffff; transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+        }
+        #landing-page header nav a:hover::after,
+        #landing-page header nav a[href="#inicio"]::after { transform: scaleX(1); }
+
+        /* Selector con flecha propia */
+        #device-filter {
+            -webkit-appearance: none; appearance: none; cursor: pointer; padding-right: 2.5rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 1rem center;
+        }
+
+        /* Entradas de pantalla (solo al abrir modal o cambiar de vista) */
+        @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+        @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+        .modal-card { animation: pop-in .18s ease-out; }
+        #main-panel:not(.hidden), #landing-page:not(.hidden) { animation: fade-in .25s ease-out; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-white selection:text-black">
 
     <!-- ================= MODAL DE ACTIVACIÓN DE KEY ================= -->
     <div id="key-modal" onclick="if(event.target === this) closeKeyModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 hidden">
-        <div class="bg-[#0a0a0a] border border-[#262626] p-7 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl relative">
+        <div class="bg-[#0a0a0a] border border-[#262626] p-7 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl relative modal-card">
             <div class="flex items-center justify-between mb-1.5">
                 <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.2em]">X19 CHEATS / ACCESO</div>
                 <button onclick="closeKeyModal()" aria-label="Cerrar" class="w-8 h-8 rounded-lg bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-400 hover:text-white flex items-center justify-center transition-colors">
@@ -108,7 +181,7 @@
             <form id="key-form" onsubmit="verifyKey(event)" class="space-y-3.5">
                 <div class="relative">
                     <i class="fa-solid fa-key text-neutral-600 text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="key-input" placeholder="X19-SEC-51-X" required
+                    <input type="text" id="key-input" placeholder="X19-SEC-51-X" required autocomplete="off" autocapitalize="characters" spellcheck="false"
                         class="w-full bg-black border border-[#333333] rounded-xl pl-10 pr-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white font-mono text-sm tracking-wider transition-all">
                 </div>
 
@@ -118,7 +191,7 @@
                 </button>
             </form>
 
-            <div id="key-error" class="hidden mt-4 p-3 bg-neutral-900 border border-neutral-700 text-neutral-300 text-xs rounded-xl text-center">
+            <div id="key-error" role="alert" class="hidden mt-4 p-3 bg-neutral-900 border border-neutral-700 text-neutral-300 text-xs rounded-xl text-center">
                 <span id="error-text">Key inválida o ya utilizada.</span>
             </div>
 
@@ -153,17 +226,20 @@
                     </a>
                 </nav>
 
-                <button onclick="openKeyModal()" class="md:hidden px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold rounded-xl text-xs transition-all">
-                    Activar key
-                </button>
+                <div class="md:hidden flex items-center gap-2">
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" aria-label="Discord" class="w-9 h-9 rounded-xl bg-[#121212] border border-[#262626] text-white flex items-center justify-center">
+                        <i class="fa-brands fa-discord text-sm"></i>
+                    </a>
+                    <button onclick="openKeyModal()" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold rounded-xl text-xs transition-all">Activar key</button>
+                </div>
             </div>
         </header>
 
         <!-- HERO SECTION -->
         <main id="inicio" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-            <div class="bg-[#0a0a0a]/80 border border-[#262626] rounded-3xl px-6 py-12 sm:px-12 sm:py-14 text-center max-w-4xl mx-auto space-y-5 shadow-2xl">
+            <div class="hero-card bg-[#0a0a0a]/80 border border-[#262626] rounded-3xl px-6 py-12 sm:px-12 sm:py-14 text-center max-w-4xl mx-auto space-y-5 shadow-2xl">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-[#121212] border border-[#262626] rounded-full text-neutral-300 text-[11px] font-mono uppercase tracking-widest">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> PLATAFORMA / GAMING
+                    <span class="status-dot"></span> PLATAFORMA / GAMING
                 </div>
 
                 <h2 class="text-5xl sm:text-7xl font-extrabold tracking-tight font-gamer uppercase title-bw">
@@ -186,18 +262,18 @@
 
                 <!-- Indicadores rápidos -->
                 <div class="grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-[#1f1f1f] max-w-xl mx-auto">
-                    <div>
+                    <div class="stat">
                         <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">Compatibilidad</div>
                         <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">iOS / Android</div>
                     </div>
-                    <div>
+                    <div class="stat">
                         <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">Catálogo</div>
                         <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">4 Recursos</div>
                     </div>
-                    <div>
+                    <div class="stat">
                         <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">Servicio</div>
                         <div class="text-xs sm:text-sm font-semibold text-white mt-0.5 inline-flex items-center justify-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Activo
+                            <span class="status-dot"></span> Activo
                         </div>
                     </div>
                 </div>
@@ -205,34 +281,34 @@
 
             <!-- CARDS INFO -->
             <div id="secciones" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="card-elevate bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5">
+                <div class="bg-[#0a0a0a]/90 border border-[#262626] p-6 rounded-2xl space-y-3.5">
                     <div class="flex items-center justify-between">
                         <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
                             <i class="fa-solid fa-layer-group text-sm"></i>
                         </div>
-                        <span class="text-[10px] font-mono text-neutral-500">01</span>
+                        
                     </div>
                     <h3 class="font-bold text-white text-base">Sistema rápido</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Accede al contenido al instante mediante llaves de activación seguras y verificadas.</p>
                 </div>
 
-                <div class="card-elevate bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5">
+                <div class="bg-[#0a0a0a]/90 border border-[#262626] p-6 rounded-2xl space-y-3.5">
                     <div class="flex items-center justify-between">
                         <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
                             <i class="fa-solid fa-shield-halved text-sm"></i>
                         </div>
-                        <span class="text-[10px] font-mono text-neutral-500">02</span>
+                        
                     </div>
                     <h3 class="font-bold text-white text-base">Actualizaciones 2026</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Parches y configuraciones optimizadas constantemente para la mejor experiencia.</p>
                 </div>
 
-                <div class="card-elevate bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5">
+                <div class="bg-[#0a0a0a]/90 border border-[#262626] p-6 rounded-2xl space-y-3.5">
                     <div class="flex items-center justify-between">
                         <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
                             <i class="fa-solid fa-arrow-up-from-bracket text-sm"></i>
                         </div>
-                        <span class="text-[10px] font-mono text-neutral-500">03</span>
+                        
                     </div>
                     <h3 class="font-bold text-white text-base">Soporte directo</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Comunidad activa en Discord para resolver dudas y reportar cualquier novedad.</p>
@@ -259,7 +335,7 @@
                     <div class="flex justify-between items-center text-xs sm:text-sm py-2">
                         <span class="text-neutral-400">Estado de la web</span>
                         <span class="text-white font-medium inline-flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Interfaz disponible
+                            <span class="status-dot"></span> Interfaz disponible
                         </span>
                     </div>
                 </div>
@@ -319,7 +395,7 @@
                     <div class="flex justify-between sm:justify-start sm:gap-3 items-center text-xs sm:text-sm">
                         <span class="text-neutral-400">Sesión</span>
                         <span class="text-neutral-300 inline-flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Key verificada en esta página
+                            <span class="status-dot"></span> Key verificada en esta página
                         </span>
                     </div>
                 </div>
@@ -394,7 +470,7 @@
                             </div>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
+                            <span class="status-dot"></span> ONLINE
                         </span>
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
@@ -427,7 +503,7 @@
                             </div>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
+                            <span class="status-dot"></span> ONLINE
                         </span>
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
@@ -460,7 +536,7 @@
                             </div>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
+                            <span class="status-dot"></span> ONLINE
                         </span>
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
@@ -493,7 +569,7 @@
                             </div>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
+                            <span class="status-dot"></span> ONLINE
                         </span>
                     </div>
                     <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
@@ -577,14 +653,6 @@
             return encodedArray.map(item => decodeKey(item));
         }
 
-        async function sha256(message) {
-            const msgBuffer = new TextEncoder().encode(message);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-            return hashHex;
-        }
-
         function getUsedKeys() {
             let used = localStorage.getItem('109_used_keys');
             return used ? JSON.parse(used) : [];
@@ -610,7 +678,7 @@
             if (e.key === 'Escape') closeKeyModal();
         });
 
-        async function verifyKey(event) {
+        function verifyKey(event) {
             event.preventDefault();
             const inputVal = document.getElementById('key-input').value.trim();
             const errorDiv = document.getElementById('key-error');
@@ -620,7 +688,7 @@
             const singleKeysDecoded = getDecodedList(encodedSingleKeys);
 
             if (vipKeysDecoded.includes(inputVal)) {
-                document.getElementById('active-plan-label').textContent = "Gratis";
+                document.getElementById('active-plan-label').textContent = "Infinita";
                 unlockPanel();
                 return;
             }
@@ -633,7 +701,7 @@
                 } else {
                     usedKeys.push(inputVal);
                     localStorage.setItem('109_used_keys', JSON.stringify(usedKeys));
-                    document.getElementById('active-plan-label').textContent = "Gratis";
+                    document.getElementById('active-plan-label').textContent = "Estándar";
                     unlockPanel();
                 }
                 return;
@@ -650,6 +718,7 @@
             mainPanel.classList.remove('hidden');
             mainPanel.classList.add('flex');
             loadSavedState();
+            filterResources();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -737,6 +806,10 @@
                     icon.className = "fa-solid fa-star text-xs text-white";
                     text.textContent = "Guardado";
                     btn.classList.add('border-white', 'text-white');
+                } else {
+                    icon.className = "fa-regular fa-star text-xs";
+                    text.textContent = "Guardar";
+                    btn.classList.remove('border-white', 'text-white');
                 }
             });
         }
