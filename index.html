@@ -49,8 +49,6 @@
             font-family: 'Inter', sans-serif;
             touch-action: manipulation;
             -webkit-text-size-adjust: 100%;
-            -webkit-user-select: none;
-            user-select: none;
             background-image:
                 radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.055) 0%, transparent 55%),
                 radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.025) 0%, transparent 40%),
@@ -79,10 +77,6 @@
         }
         button, input, select {
             touch-action: manipulation;
-        }
-        input {
-            -webkit-user-select: text;
-            user-select: text;
         }
         ::-webkit-scrollbar {
             width: 7px;
@@ -653,7 +647,7 @@
         </footer>
     </div>
 
-    <!-- SCRIPT DE CONTROL, VALIDACIÓN DE KEYS Y PROTECCIÓN ANTI-INSPECCIÓN -->
+    <!-- SCRIPT DE CONTROL Y VALIDACIÓN DE KEYS -->
     <script>
         // Pon aquí el nombre de tu imagen subida a la raíz del repositorio (igual que un favicon)
         const LOGO_FILENAME = 'Gemini_Generated_Image_21ieiu21ieiu21ie.jpeg';
@@ -686,41 +680,6 @@
         }
 
         applyBrandAssets(LOGO_FILENAME);
-
-        (function () {
-            document.addEventListener('contextmenu', function (e) {
-                e.preventDefault();
-            });
-
-            document.addEventListener('keydown', function (e) {
-                const key = (e.key || '').toUpperCase();
-                const isF12 = e.key === 'F12' || e.keyCode === 123;
-                const isCtrlShiftDev = (e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'K'].includes(key);
-                const isMacDev = e.metaKey && e.altKey && ['I', 'J', 'C', 'U'].includes(key);
-                const isViewSourceOrSave = (e.ctrlKey || e.metaKey) && ['U', 'S'].includes(key);
-
-                if (isF12 || isCtrlShiftDev || isMacDev || isViewSourceOrSave) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
-                }
-            }, true);
-
-            let devtoolsBlocked = false;
-            function blockInspection() {
-                if (devtoolsBlocked) return;
-                devtoolsBlocked = true;
-                document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-family:monospace;letter-spacing:.15em;text-align:center;padding:24px;">ACCESO DENEGADO // INSPECCIÓN BLOQUEADA</div>';
-            }
-
-            setInterval(function () {
-                const widthDiff = window.outerWidth - window.innerWidth > 160;
-                const heightDiff = window.outerHeight - window.innerHeight > 160;
-                if (widthDiff || heightDiff) {
-                    blockInspection();
-                }
-            }, 500);
-        })();
 
         const encodedSingleKeys = [
             "MTA5LVNFQy0wMS1Y", "MTA5LVNFQy0wMi1Y", "MTA5LVNFQy0wMy1Y", "MTA5LVNFQy0wNC1Y", "MTA5LVNFQy0wNS1Y",
