@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
     <link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_p11i58p11i58p11i.jpg">
-    <meta property="og:title" content="109 Cheats | Panel Oficial">
+    <meta property="og:title" content="X19 Cheats | Panel Oficial">
     <meta property="og:description" content="Panel oficial de herramientas y descargas.">
     <meta property="og:image" content="https://109cheats.github.io/Gemini_Generated_Image_p11i58p11i58p11i.jpg">
     <meta property="og:type" content="website">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>109 Cheats | Panel Oficial</title>
+    <title>X19 Cheats | Panel Oficial</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -38,15 +38,40 @@
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             background-color: #000000;
             color: #f3f4f6;
             font-family: 'Inter', sans-serif;
             touch-action: manipulation;
             -webkit-text-size-adjust: 100%;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 55%),
-                radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.055) 0%, transparent 55%),
+                radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.025) 0%, transparent 40%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+        /* Estilo blanco con negro aplicado al título */
+        .title-bw {
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 48%, #737373 52%, #d4d4d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 28px rgba(255, 255, 255, 0.14);
+        }
+        .card-elevate {
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-elevate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -12px rgba(255, 255, 255, 0.08);
+        }
+        .chip-active {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
         }
         button, input, select {
             touch-action: manipulation;
@@ -69,18 +94,27 @@
 <body class="min-h-screen flex flex-col selection:bg-white selection:text-black">
 
     <!-- ================= MODAL DE ACTIVACIÓN DE KEY ================= -->
-    <div id="key-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 hidden">
-        <div class="bg-[#0a0a0a] border border-[#262626] p-8 rounded-3xl w-full max-w-md shadow-2xl relative">
-            <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.2em] mb-1.5">109 CHEATS / ACCESO</div>
+    <div id="key-modal" onclick="if(event.target === this) closeKeyModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 hidden">
+        <div class="bg-[#0a0a0a] border border-[#262626] p-7 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl relative">
+            <div class="flex items-center justify-between mb-1.5">
+                <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.2em]">X19 CHEATS / ACCESO</div>
+                <button onclick="closeKeyModal()" aria-label="Cerrar" class="w-8 h-8 rounded-lg bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-400 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
             <h2 class="text-2xl font-bold tracking-tight mb-1.5 text-white">Activar mi key</h2>
             <p class="text-neutral-400 text-sm mb-6">Introduce tu key para solicitar la validación de acceso.</p>
 
             <form id="key-form" onsubmit="verifyKey(event)" class="space-y-3.5">
-                <input type="text" id="key-input" placeholder="109-SEC-01-X" required
-                    class="w-full bg-black border border-[#333333] rounded-xl px-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white font-mono text-sm tracking-wider transition-all">
-                
-                <button type="submit" class="w-full py-3.5 bg-white hover:bg-neutral-200 text-black font-semibold text-sm rounded-xl transition-all shadow-lg active:scale-[0.99]">
-                    Verificar key
+                <div class="relative">
+                    <i class="fa-solid fa-key text-neutral-600 text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="key-input" placeholder="X19-SEC-51-X" required
+                        class="w-full bg-black border border-[#333333] rounded-xl pl-10 pr-4 py-3.5 text-white placeholder-neutral-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white font-mono text-sm tracking-wider transition-all">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-white hover:bg-neutral-200 text-black font-semibold text-sm rounded-xl transition-all shadow-lg active:scale-[0.99] flex items-center justify-center gap-2">
+                    <span>Verificar key</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
             </form>
 
@@ -88,7 +122,7 @@
                 <span id="error-text">Key inválida o ya utilizada.</span>
             </div>
 
-            <button onclick="closeKeyModal()" class="w-full mt-3 py-3.5 bg-[#171717] hover:bg-[#262626] text-neutral-200 font-semibold text-sm rounded-xl transition-all border border-[#333333]">
+            <button onclick="closeKeyModal()" class="w-full mt-3 py-3 bg-[#171717] hover:bg-[#262626] text-neutral-300 hover:text-white font-medium text-sm rounded-xl transition-all border border-[#333333]">
                 Cerrar
             </button>
         </div>
@@ -97,14 +131,14 @@
     <!-- ================= LANDING PAGE (INICIO) ================= -->
     <div id="landing-page" class="flex flex-col min-h-screen">
         <!-- HEADER -->
-        <header class="border-b border-[#262626] bg-black/80 backdrop-blur-md sticky top-0 z-40">
+        <header class="border-b border-[#262626] bg-black/85 backdrop-blur-md sticky top-0 z-40">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                <div class="flex items-center gap-3 cursor-pointer" onclick="returnToLanding()">
-                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center overflow-hidden shadow-md">
-                        <img src="image_41901b.png" alt="109" class="w-full h-full object-cover filter grayscale" onerror="this.parentElement.innerHTML='<span class=\'font-gamer text-white font-black text-base\'>109</span>'">
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="returnToLanding()">
+                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] group-hover:border-neutral-500 flex items-center justify-center overflow-hidden shadow-md transition-colors">
+                        <img src="image_41901b.png" alt="X19" class="w-full h-full object-cover filter grayscale" onerror="this.parentElement.innerHTML='<span class=\'font-gamer text-white font-black text-base\'>X19</span>'">
                     </div>
                     <div>
-                        <h1 class="font-gamer text-xl font-bold tracking-wider text-white leading-none">109 CHEATS</h1>
+                        <h1 class="font-gamer text-xl font-bold tracking-wider title-bw leading-none">X19 CHEATS</h1>
                         <p class="text-[10px] text-neutral-400 font-mono tracking-[0.2em] uppercase mt-1">Gaming Platform</p>
                     </div>
                 </div>
@@ -113,57 +147,92 @@
                     <a href="#inicio" class="text-white hover:text-neutral-200 transition-colors">Inicio</a>
                     <a href="#secciones" class="hover:text-neutral-200 transition-colors">Secciones</a>
                     <a href="#info" class="hover:text-neutral-200 transition-colors">Información</a>
-                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="hover:text-neutral-200 transition-colors">Soporte</a>
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="hover:text-neutral-200 transition-colors inline-flex items-center gap-1.5">
+                        <span>Soporte</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-neutral-500"></i>
+                    </a>
                 </nav>
+
+                <button onclick="openKeyModal()" class="md:hidden px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold rounded-xl text-xs transition-all">
+                    Activar key
+                </button>
             </div>
         </header>
 
         <!-- HERO SECTION -->
-        <main id="inicio" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
-            <div class="text-center max-w-2xl mx-auto space-y-5 pt-6">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-[#0a0a0a] border border-[#262626] rounded-full text-neutral-300 text-[11px] font-mono uppercase tracking-widest">
+        <main id="inicio" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+            <div class="bg-[#0a0a0a]/80 border border-[#262626] rounded-3xl px-6 py-12 sm:px-12 sm:py-14 text-center max-w-4xl mx-auto space-y-5 shadow-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-[#121212] border border-[#262626] rounded-full text-neutral-300 text-[11px] font-mono uppercase tracking-widest">
                     <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> PLATAFORMA / GAMING
                 </div>
-                
-                <h2 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white font-gamer uppercase">
-                    109 CHEATS
+
+                <h2 class="text-5xl sm:text-7xl font-extrabold tracking-tight font-gamer uppercase title-bw">
+                    X19 CHEATS
                 </h2>
-                
+
                 <p class="text-neutral-400 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
-                    Consulta recursos, compatibilidad, estado de servicios, versiones y novedades de 109 Cheats desde una plataforma organizada.
+                    Consulta recursos, compatibilidad, estado de servicios, versiones y novedades de X19 Cheats desde una plataforma organizada.
                 </p>
 
-                <div class="flex flex-wrap justify-center gap-3.5 pt-3">
-                    <button onclick="openKeyModal()" class="px-6 py-3 bg-white hover:bg-neutral-200 text-black font-semibold rounded-xl transition-all shadow-lg text-sm">
-                        Activar mi key
+                <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+                    <button onclick="openKeyModal()" class="px-6 py-3 bg-white hover:bg-neutral-200 text-black font-semibold rounded-xl transition-all shadow-lg text-sm inline-flex items-center gap-2 active:scale-[0.99]">
+                        <i class="fa-solid fa-key text-xs"></i>
+                        <span>Activar mi key</span>
                     </button>
-                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="px-6 py-3 bg-[#0a0a0a] hover:bg-[#171717] border border-[#262626] text-white font-semibold rounded-xl transition-all text-sm flex items-center gap-2">
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="px-6 py-3 bg-[#121212] hover:bg-[#171717] border border-[#262626] hover:border-neutral-500 text-white font-semibold rounded-xl transition-all text-sm flex items-center gap-2">
                         <i class="fa-brands fa-discord text-white"></i> Discord
                     </a>
+                </div>
+
+                <!-- Indicadores rápidos -->
+                <div class="grid grid-cols-3 gap-4 pt-6 mt-2 border-t border-[#1f1f1f] max-w-xl mx-auto">
+                    <div>
+                        <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">Compatibilidad</div>
+                        <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">iOS / Android</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">Catálogo</div>
+                        <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">4 Recursos</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">Servicio</div>
+                        <div class="text-xs sm:text-sm font-semibold text-white mt-0.5 inline-flex items-center justify-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Activo
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- CARDS INFO -->
             <div id="secciones" class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5 transition-all">
-                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
-                        <i class="fa-solid fa-layer-group text-sm"></i>
+                <div class="card-elevate bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
+                            <i class="fa-solid fa-layer-group text-sm"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-neutral-500">01</span>
                     </div>
                     <h3 class="font-bold text-white text-base">Sistema rápido</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Accede al contenido al instante mediante llaves de activación seguras y verificadas.</p>
                 </div>
 
-                <div class="bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5 transition-all">
-                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
-                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                <div class="card-elevate bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
+                            <i class="fa-solid fa-shield-halved text-sm"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-neutral-500">02</span>
                     </div>
                     <h3 class="font-bold text-white text-base">Actualizaciones 2026</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Parches y configuraciones optimizadas constantemente para la mejor experiencia.</p>
                 </div>
 
-                <div class="bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5 transition-all">
-                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
-                        <i class="fa-solid fa-arrow-up-from-bracket text-sm"></i>
+                <div class="card-elevate bg-[#0a0a0a]/90 border border-[#262626] hover:border-neutral-500 p-6 rounded-2xl space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white">
+                            <i class="fa-solid fa-arrow-up-from-bracket text-sm"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-neutral-500">03</span>
                     </div>
                     <h3 class="font-bold text-white text-base">Soporte directo</h3>
                     <p class="text-neutral-400 text-xs leading-relaxed">Comunidad activa en Discord para resolver dudas y reportar cualquier novedad.</p>
@@ -171,29 +240,36 @@
             </div>
 
             <!-- FOOTER INFO BOX -->
-            <div id="info" class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-[#0a0a0a]/90 border border-[#262626] p-8 rounded-2xl">
+            <div id="info" class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-[#0a0a0a]/90 border border-[#262626] p-7 sm:p-8 rounded-2xl">
                 <div class="flex flex-col justify-center">
-                    <span class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.15em]">QUÉ ES 109 CHEATS</span>
+                    <span class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.15em]">QUÉ ES X19 CHEATS</span>
                     <h4 class="text-2xl sm:text-3xl font-bold text-white mt-2 mb-3 tracking-tight">Una plataforma clara para tu dispositivo.</h4>
                     <p class="text-neutral-400 text-sm leading-relaxed">Aquí encontrarás la información de las versiones disponibles, los recursos publicados y las instrucciones de acceso directo.</p>
                 </div>
                 <div class="border-t md:border-t-0 md:border-l border-[#262626] md:pl-8 pt-6 md:pt-0 space-y-3.5">
                     <span class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.15em]">INFORMACIÓN DE PLATAFORMA</span>
-                    <div class="flex justify-between text-xs sm:text-sm py-2 border-b border-[#1f1f1f]">
+                    <div class="flex justify-between items-center text-xs sm:text-sm py-2 border-b border-[#1f1f1f]">
                         <span class="text-neutral-400">Plataformas</span>
                         <span class="text-white font-medium">iOS / Android</span>
                     </div>
-                    <div class="flex justify-between text-xs sm:text-sm py-2 border-b border-[#1f1f1f]">
+                    <div class="flex justify-between items-center text-xs sm:text-sm py-2 border-b border-[#1f1f1f]">
                         <span class="text-neutral-400">Catálogos privados</span>
-                        <span class="text-white font-medium">3105 / Aimbot / Hologramas</span>
+                        <span class="text-white font-medium">3105 / Aimbot</span>
                     </div>
-                    <div class="flex justify-between text-xs sm:text-sm py-2">
+                    <div class="flex justify-between items-center text-xs sm:text-sm py-2">
                         <span class="text-neutral-400">Estado de la web</span>
-                        <span class="text-white font-medium">Interfaz disponible</span>
+                        <span class="text-white font-medium inline-flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Interfaz disponible
+                        </span>
                     </div>
                 </div>
             </div>
         </main>
+
+        <!-- FOOTER LANDING -->
+        <footer class="border-t border-[#262626] py-6 text-center text-xs text-neutral-500 font-mono">
+            X19 Cheats © 2026 • Todos los derechos reservados
+        </footer>
     </div>
 
     <!-- ================= PANEL PRINCIPAL (CATÁLOGO / RECURSOS) ================= -->
@@ -201,45 +277,53 @@
         <!-- HEADER PANEL -->
         <header class="border-b border-[#262626] bg-black/90 backdrop-blur-md sticky top-0 z-40">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                <div class="flex items-center gap-3 cursor-pointer" onclick="filterByCategory('all')">
-                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center overflow-hidden shadow-md">
-                        <img src="image_41901b.png" alt="109" class="w-full h-full object-cover filter grayscale" onerror="this.parentElement.innerHTML='<span class=\'font-gamer text-white font-black text-base\'>109</span>'">
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="filterByCategory('all')">
+                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] group-hover:border-neutral-500 flex items-center justify-center overflow-hidden shadow-md transition-colors">
+                        <img src="image_41901b.png" alt="X19" class="w-full h-full object-cover filter grayscale" onerror="this.parentElement.innerHTML='<span class=\'font-gamer text-white font-black text-base\'>X19</span>'">
                     </div>
                     <div>
-                        <h1 class="font-gamer text-xl font-bold tracking-wider text-white leading-none">109 CHEATS</h1>
+                        <h1 class="font-gamer text-xl font-bold tracking-wider title-bw leading-none">X19 CHEATS</h1>
                         <p class="text-[10px] text-neutral-400 font-mono tracking-[0.2em] uppercase mt-1">Gaming Platform</p>
                     </div>
                 </div>
 
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-400">
-                    <button onclick="filterByCategory('all')" class="text-white hover:text-neutral-200 transition-colors">Catálogo</button>
-                    <button onclick="filterByCategory('3105')" class="hover:text-neutral-200 transition-colors">3105</button>
-                    <button onclick="filterByCategory('aimbot')" class="hover:text-neutral-200 transition-colors">Aimbot</button>
-                    <button onclick="filterByCategory('holograma')" class="hover:text-neutral-200 transition-colors">Hologramas</button>
-                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="hover:text-neutral-200 transition-colors">Discord</a>
+                <nav class="hidden md:flex items-center gap-2 text-sm font-medium text-neutral-400">
+                    <button onclick="filterByCategory('all')" class="px-3.5 py-1.5 rounded-xl text-white bg-[#171717] border border-[#262626] hover:border-neutral-500 transition-all">Catálogo</button>
+                    <button onclick="filterByCategory('3105')" class="px-3.5 py-1.5 rounded-xl hover:text-white hover:bg-[#121212] transition-all">3105</button>
+                    <button onclick="filterByCategory('aimbot')" class="px-3.5 py-1.5 rounded-xl hover:text-white hover:bg-[#121212] transition-all">Aimbot</button>
+                    <a href="https://discord.gg/dVCUqShaH" target="_blank" class="px-3.5 py-1.5 rounded-xl hover:text-white hover:bg-[#121212] transition-all">Discord</a>
                 </nav>
             </div>
         </header>
 
         <!-- CONTENIDO DEL CATÁLOGO -->
         <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-            <div>
-                <span class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.2em]">CATÁLOGO ACTIVO</span>
-                <h2 class="text-3xl font-bold text-white mt-1 tracking-tight">Recursos 109 Cheats</h2>
-                <p class="text-neutral-400 text-sm mt-1">Este catálogo aparece después de verificar una key autorizada.</p>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-mono text-neutral-400 uppercase tracking-[0.2em]">CATÁLOGO ACTIVO</span>
+                    <h2 class="text-3xl font-bold mt-1 tracking-tight title-bw">Recursos X19 Cheats</h2>
+                    <p class="text-neutral-400 text-sm mt-1">Este catálogo aparece después de verificar una key autorizada.</p>
+                </div>
+                <div class="text-xs text-neutral-400 bg-[#0a0a0a] border border-[#262626] px-3.5 py-2 rounded-xl self-start sm:self-auto">
+                    Mostrando <span id="resource-count" class="text-white font-semibold">4</span> de 4 recursos
+                </div>
             </div>
 
             <!-- PANEL DE SESIÓN / ESTADO -->
-            <div class="bg-[#0a0a0a] border border-[#262626] rounded-2xl p-6 space-y-4">
-                <div class="flex justify-between items-center text-xs sm:text-sm pb-3 border-b border-[#1f1f1f]">
-                    <span class="text-neutral-400">Plan activo</span>
-                    <span id="active-plan-label" class="text-white font-semibold">Gratis</span>
+            <div class="bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-8 flex-grow">
+                    <div class="flex justify-between sm:justify-start sm:gap-3 items-center text-xs sm:text-sm pb-2.5 sm:pb-0 border-b sm:border-b-0 border-[#1f1f1f]">
+                        <span class="text-neutral-400">Plan activo</span>
+                        <span id="active-plan-label" class="text-white font-semibold bg-[#171717] border border-[#333333] px-2.5 py-0.5 rounded-lg">Gratis</span>
+                    </div>
+                    <div class="flex justify-between sm:justify-start sm:gap-3 items-center text-xs sm:text-sm">
+                        <span class="text-neutral-400">Sesión</span>
+                        <span class="text-neutral-300 inline-flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Key verificada en esta página
+                        </span>
+                    </div>
                 </div>
-                <div class="flex justify-between items-center text-xs sm:text-sm pb-3 border-b border-[#1f1f1f]">
-                    <span class="text-neutral-400">Sesión</span>
-                    <span class="text-neutral-300">Key verificada en esta página</span>
-                </div>
-                <div class="flex flex-wrap gap-3 pt-1">
+                <div class="flex flex-wrap gap-2.5 pt-1 lg:pt-0">
                     <button onclick="returnToLanding()" class="px-4 py-2 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-white text-xs sm:text-sm font-medium rounded-xl transition-all">
                         Volver al panel
                     </button>
@@ -252,30 +336,50 @@
                 </div>
             </div>
 
-            <!-- BARRA DE BÚSQUEDA Y SELECTOR -->
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                <div class="relative flex-grow">
-                    <input type="text" id="search-input" oninput="filterResources()" placeholder="Buscar por nombre, versión o descripción..."
-                        class="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-all">
+            <!-- BARRA DE BÚSQUEDA, SELECTOR Y CHIPS RÁPIDOS -->
+            <div class="space-y-3 pt-1">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass text-neutral-500 text-xs absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" oninput="handleSearchInput()" placeholder="Buscar por nombre, versión o descripción..."
+                            class="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl pl-10 pr-9 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white transition-all">
+                        <button id="clear-search-btn" type="button" onclick="clearSearch()" aria-label="Limpiar búsqueda" class="hidden text-neutral-500 hover:text-white text-xs absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div class="sm:w-64">
+                        <select id="device-filter" onchange="filterResources()" class="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white transition-all">
+                            <option value="all">Todas las categorías</option>
+                            <option value="3105">Apartado 3105</option>
+                            <option value="aimbot">Módulos Aimbot</option>
+                            <option value="saved">★ Guardados</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="sm:w-64">
-                    <select id="device-filter" onchange="filterResources()" class="w-full bg-[#0a0a0a] border border-[#262626] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white transition-all">
-                        <option value="all">Todas las categorías</option>
-                        <option value="3105">Apartado 3105</option>
-                        <option value="aimbot">Módulos Aimbot</option>
-                        <option value="holograma">Hologramas</option>
-                        <option value="saved">★ Guardados</option>
-                    </select>
+
+                <!-- Chips rápidos sincronizados con el selector -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-chip="all" onclick="filterByCategory('all')" class="cat-chip chip-active px-3 py-1.5 rounded-xl bg-[#121212] border border-[#262626] text-xs font-medium transition-all">
+                        Todos
+                    </button>
+                    <button type="button" data-chip="3105" onclick="filterByCategory('3105')" class="cat-chip px-3 py-1.5 rounded-xl bg-[#121212] hover:bg-[#171717] border border-[#262626] hover:border-neutral-500 text-neutral-300 text-xs font-medium transition-all">
+                        3105
+                    </button>
+                    <button type="button" data-chip="aimbot" onclick="filterByCategory('aimbot')" class="cat-chip px-3 py-1.5 rounded-xl bg-[#121212] hover:bg-[#171717] border border-[#262626] hover:border-neutral-500 text-neutral-300 text-xs font-medium transition-all">
+                        Aimbot
+                    </button>
+                    <button type="button" data-chip="saved" onclick="filterByCategory('saved')" class="cat-chip px-3 py-1.5 rounded-xl bg-[#121212] hover:bg-[#171717] border border-[#262626] hover:border-neutral-500 text-neutral-300 text-xs font-medium transition-all inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-star text-[10px]"></i>
+                        <span>Guardados</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="text-xs text-neutral-400">Mostrando <span id="resource-count" class="text-white font-semibold">6</span> de 6 recursos</div>
-
             <!-- GRID DE RECURSOS -->
             <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                
+
                 <!-- Recurso 1 -->
-                <div class="resource-card bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500 transition-all" data-id="res-1" data-name="3105 ios 26" data-category="3105">
+                <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-1" data-name="3105 ios 26" data-category="3105">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
                             <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
@@ -289,15 +393,18 @@
                                 <p class="text-neutral-500 text-xs pt-0.5">Archivo de configuración y complementos listos para descarga directa.</p>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 uppercase shrink-0">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
                             <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
                         </span>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-1">
-                        <a href="https://www.mediafire.com/file/mzjbgp6h9pak9us/3105_ios_26_109.ipa/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md">
-                            Descargar recurso
-                        </a>
-                        <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">3105</span>
+                    <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
+                        <div class="flex items-center gap-2">
+                            <a href="https://www.mediafire.com/file/mzjbgp6h9pak9us/3105_ios_26_109.ipa/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download text-[11px]"></i>
+                                <span>Descargar recurso</span>
+                            </a>
+                            <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">3105</span>
+                        </div>
                         <button onclick="toggleSave('res-1', this)" class="save-btn px-3 py-1.5 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-300 text-xs font-medium rounded-xl transition-all flex items-center gap-1.5">
                             <i class="fa-regular fa-star text-xs"></i> <span>Guardar</span>
                         </button>
@@ -305,7 +412,7 @@
                 </div>
 
                 <!-- Recurso 2 -->
-                <div class="resource-card bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500 transition-all" data-id="res-2" data-name="3105 ios 27" data-category="3105">
+                <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-2" data-name="3105 ios 27" data-category="3105">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
                             <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
@@ -319,15 +426,18 @@
                                 <p class="text-neutral-500 text-xs pt-0.5">Versión actualizada 3105 para dispositivos iOS compatibles.</p>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 uppercase shrink-0">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
                             <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
                         </span>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-1">
-                        <a href="https://www.mediafire.com/file/gcjleoxht62rh7i/3105_ios_27.ipa/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md">
-                            Descargar recurso
-                        </a>
-                        <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">3105</span>
+                    <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
+                        <div class="flex items-center gap-2">
+                            <a href="https://www.mediafire.com/file/gcjleoxht62rh7i/3105_ios_27.ipa/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download text-[11px]"></i>
+                                <span>Descargar recurso</span>
+                            </a>
+                            <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">3105</span>
+                        </div>
                         <button onclick="toggleSave('res-2', this)" class="save-btn px-3 py-1.5 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-300 text-xs font-medium rounded-xl transition-all flex items-center gap-1.5">
                             <i class="fa-regular fa-star text-xs"></i> <span>Guardar</span>
                         </button>
@@ -335,7 +445,7 @@
                 </div>
 
                 <!-- Recurso 3 -->
-                <div class="resource-card bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500 transition-all" data-id="res-3" data-name="pecho disimulado" data-category="aimbot">
+                <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-3" data-name="pecho disimulado" data-category="aimbot">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
                             <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
@@ -349,15 +459,18 @@
                                 <p class="text-neutral-500 text-xs pt-0.5">Herramienta de precisión con asistencia al pecho optimizada y discreta.</p>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 uppercase shrink-0">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
                             <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
                         </span>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-1">
-                        <a href="https://www.mediafire.com/file/ae06yfh4thw0rjn/Pechito_disimulado_109.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md">
-                            Descargar recurso
-                        </a>
-                        <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">AIMBOT</span>
+                    <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
+                        <div class="flex items-center gap-2">
+                            <a href="https://www.mediafire.com/file/lq9rbfntalhza3y/x19cheats+pecho.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download text-[11px]"></i>
+                                <span>Descargar recurso</span>
+                            </a>
+                            <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">AIMBOT</span>
+                        </div>
                         <button onclick="toggleSave('res-3', this)" class="save-btn px-3 py-1.5 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-300 text-xs font-medium rounded-xl transition-all flex items-center gap-1.5">
                             <i class="fa-regular fa-star text-xs"></i> <span>Guardar</span>
                         </button>
@@ -365,7 +478,7 @@
                 </div>
 
                 <!-- Recurso 4 -->
-                <div class="resource-card bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500 transition-all" data-id="res-4" data-name="aimbot cuello" data-category="aimbot">
+                <div class="resource-card card-elevate bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500" data-id="res-4" data-name="aimbot cuello" data-category="aimbot">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3.5">
                             <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
@@ -379,91 +492,46 @@
                                 <p class="text-neutral-500 text-xs pt-0.5">Configuración avanzada enfocada en la zona superior del oponente.</p>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 uppercase shrink-0">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 bg-[#171717] border border-[#333333] px-2.5 py-1 rounded-full uppercase shrink-0">
                             <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
                         </span>
                     </div>
-                    <div class="flex items-center gap-2.5 pt-1">
-                        <a href="https://www.mediafire.com/file/uh92jqiipjc8h5h/Aimcuello109.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md">
-                            Descargar recurso
-                        </a>
-                        <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">AIMBOT</span>
+                    <div class="flex items-center justify-between gap-2.5 pt-3 border-t border-[#171717]">
+                        <div class="flex items-center gap-2">
+                            <a href="https://www.mediafire.com/file/b2grp3ika85bkrw/x19cheats+cuellox.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download text-[11px]"></i>
+                                <span>Descargar recurso</span>
+                            </a>
+                            <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">AIMBOT</span>
+                        </div>
                         <button onclick="toggleSave('res-4', this)" class="save-btn px-3 py-1.5 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-300 text-xs font-medium rounded-xl transition-all flex items-center gap-1.5">
                             <i class="fa-regular fa-star text-xs"></i> <span>Guardar</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Recurso 5 -->
-                <div class="resource-card bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500 transition-all" data-id="res-5" data-name="balas magicas" data-category="aimbot">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
-                                <i class="fa-solid fa-crosshairs text-base"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <h4 class="font-bold text-white text-sm tracking-wide uppercase">BALAS MÁGICAS</h4>
-                                <div class="text-xs text-neutral-400">
-                                    <span class="text-neutral-300 font-medium">Tipo:</span> Mod &nbsp; <span class="text-neutral-300 font-medium">Versión:</span> Todas las versiones
-                                </div>
-                                <p class="text-neutral-500 text-xs pt-0.5">Modificación de trayectoria de proyectiles para máximo impacto.</p>
-                            </div>
-                        </div>
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 uppercase shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-1">
-                        <a href="https://www.mediafire.com/file/tfkkscx0udfo42k/Sinmarcasbalas109.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md">
-                            Descargar recurso
-                        </a>
-                        <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">AIMBOT</span>
-                        <button onclick="toggleSave('res-5', this)" class="save-btn px-3 py-1.5 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-300 text-xs font-medium rounded-xl transition-all flex items-center gap-1.5">
-                            <i class="fa-regular fa-star text-xs"></i> <span>Guardar</span>
-                        </button>
-                    </div>
-                </div>
+            </div>
 
-                <!-- Recurso 6 -->
-                <div class="resource-card bg-[#0a0a0a] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-neutral-500 transition-all" data-id="res-6" data-name="holograma" data-category="holograma">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-white shrink-0 mt-0.5">
-                                <i class="fa-solid fa-cube text-base"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <h4 class="font-bold text-white text-sm tracking-wide uppercase">HOLOGRAMA</h4>
-                                <div class="text-xs text-neutral-400">
-                                    <span class="text-neutral-300 font-medium">Tipo:</span> Mod &nbsp; <span class="text-neutral-300 font-medium">Versión:</span> Universal
-                                </div>
-                                <p class="text-neutral-500 text-xs pt-0.5">Efectos visuales y paquetes de hologramas personalizados.</p>
-                            </div>
-                        </div>
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-neutral-300 uppercase shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span> ONLINE
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-2.5 pt-1">
-                        <a href="https://www.mediafire.com/file/ulsuy5on9vngrws/HOLOG.3105/file" target="_blank" class="px-4 py-2 bg-white hover:bg-neutral-200 text-black font-semibold text-xs rounded-xl transition-all shadow-md">
-                            Descargar recurso
-                        </a>
-                        <span class="text-[10px] font-mono px-2.5 py-1.5 bg-[#171717] border border-[#333333] text-neutral-400 rounded-lg uppercase">MODS</span>
-                        <button onclick="toggleSave('res-6', this)" class="save-btn px-3 py-1.5 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-neutral-300 text-xs font-medium rounded-xl transition-all flex items-center gap-1.5">
-                            <i class="fa-regular fa-star text-xs"></i> <span>Guardar</span>
-                        </button>
-                    </div>
+            <!-- ESTADO VACÍO CUANDO NO HAY COINCIDENCIAS -->
+            <div id="empty-state" class="hidden bg-[#0a0a0a] border border-[#262626] rounded-2xl p-10 text-center space-y-3">
+                <div class="w-11 h-11 rounded-xl bg-[#171717] border border-[#333333] flex items-center justify-center text-neutral-400 mx-auto">
+                    <i class="fa-solid fa-folder-open text-sm"></i>
                 </div>
-
+                <h4 class="font-bold text-white text-sm">No se encontraron recursos</h4>
+                <p class="text-neutral-500 text-xs max-w-sm mx-auto">Prueba con otro término de búsqueda o restablece los filtros activos.</p>
+                <button type="button" onclick="resetFilters()" class="mt-1 px-4 py-2 bg-[#171717] hover:bg-[#262626] border border-[#333333] text-white text-xs font-medium rounded-xl transition-all">
+                    Restablecer filtros
+                </button>
             </div>
         </main>
 
         <!-- FOOTER -->
         <footer class="border-t border-[#262626] py-6 text-center text-xs text-neutral-500 font-mono">
-            109 Cheats © 2026 • Todos los derechos reservados
+            X19 Cheats © 2026 • Todos los derechos reservados
         </footer>
     </div>
 
-    <!-- SCRIPT DE CONTROL Y VALIDACIÓN DE KEYS CON 50 NUEVAS KEYS RENOVADAS -->
+    <!-- SCRIPT DE CONTROL Y VALIDACIÓN DE KEYS CON 50 KEYS NUEVAS + 3 INFINITAS -->
     <script>
         const encodedSingleKeys = [
             "MTA5LVNFQy0wMS1Y", "MTA5LVNFQy0wMi1Y", "MTA5LVNFQy0wMy1Y", "MTA5LVNFQy0wNC1Y", "MTA5LVNFQy0wNS1Y",
@@ -475,13 +543,26 @@
             "MTA5LVNFQy0zMS1Y", "MTA5LVNFQy0zMi1Y", "MTA5LVNFQy0zMy1Y", "MTA5LVNFQy0zNC1Y", "MTA5LVNFQy0zNS1Y",
             "MTA5LVNFQy0zNi1Y", "MTA5LVNFQy0zNy1Y", "MTA5LVNFQy0zOC1Y", "MTA5LVNFQy0zOS1Y", "MTA5LVNFQy00MC1Y",
             "MTA5LVNFQy00MS1Y", "MTA5LVNFQy00Mi1Y", "MTA5LVNFQy00My1Y", "MTA5LVNFQy00NC1Y", "MTA5LVNFQy00NS1Y",
-            "MTA5LVNFQy00Ni1Y", "MTA5LVNFQy00Ny1Y", "MTA5LVNFQy00OC1Y", "MTA5LVNFQy00OS1Y", "MTA5LVNFQy01MC1Y"
+            "MTA5LVNFQy00Ni1Y", "MTA5LVNFQy00Ny1Y", "MTA5LVNFQy00OC1Y", "MTA5LVNFQy00OS1Y", "MTA5LVNFQy01MC1Y",
+            "WDE5LVNFQy01MS1Y", "WDE5LVNFQy01Mi1Y", "WDE5LVNFQy01My1Y", "WDE5LVNFQy01NC1Y", "WDE5LVNFQy01NS1Y",
+            "WDE5LVNFQy01Ni1Y", "WDE5LVNFQy01Ny1Y", "WDE5LVNFQy01OC1Y", "WDE5LVNFQy01OS1Y", "WDE5LVNFQy02MC1Y",
+            "WDE5LVNFQy02MS1Y", "WDE5LVNFQy02Mi1Y", "WDE5LVNFQy02My1Y", "WDE5LVNFQy02NC1Y", "WDE5LVNFQy02NS1Y",
+            "WDE5LVNFQy02Ni1Y", "WDE5LVNFQy02Ny1Y", "WDE5LVNFQy02OC1Y", "WDE5LVNFQy02OS1Y", "WDE5LVNFQy0zMC1Y",
+            "WDE5LVNFQy0zMS1Y", "WDE5LVNFQy0zMi1Y", "WDE5LVNFQy0zMy1Y", "WDE5LVNFQy0zNC1Y", "WDE5LVNFQy0zNS1Y",
+            "WDE5LVNFQy0zNi1Y", "WDE5LVNFQy0zNy1Y", "WDE5LVNFQy0zOC1Y", "WDE5LVNFQy0zOS1Y", "WDE5LVNFQy00MC1Y",
+            "WDE5LVNFQy00MS1Y", "WDE5LVNFQy00Mi1Y", "WDE5LVNFQy00My1Y", "WDE5LVNFQy00NC1Y", "WDE5LVNFQy00NS1Y",
+            "WDE5LVNFQy00Ni1Y", "WDE5LVNFQy00Ny1Y", "WDE5LVNFQy00OC1Y", "WDE5LVNFQy00OS1Y", "WDE5LVNFQy01MC1Y",
+            "WDE5LVNFQy01MS1Y", "WDE5LVNFQy01Mi1Y", "WDE5LVNFQy01My1Y", "WDE5LVNFQy01NC1Y", "WDE5LVNFQy01NS1Y",
+            "WDE5LVNFQy01Ni1Y", "WDE5LVNFQy01Ny1Y", "WDE5LVNFQy01OC1Y", "WDE5LVNFQy01OS1Y", "WDE5LVNFQy0xMDAtWA=="
         ];
 
         const encodedVipKeys = [
             "MTA5LVZJUC1QUklWQVRELVYx",
             "MTA5LVZJUC1QUklWQVRELVYy",
-            "MTA5LVZJUC1QUklWQVRELVYz"
+            "MTA5LVZJUC1QUklWQVRELVYz",
+            "WDE5LUlORi1QUklWQVRELVYx",
+            "WDE5LUlORi1QUklWQVRELVYy",
+            "WDE5LUlORi1QUklWQVRELVYz"
         ];
 
         function decodeKey(base64Str) {
@@ -524,6 +605,10 @@
         function closeKeyModal() {
             document.getElementById('key-modal').classList.add('hidden');
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeKeyModal();
+        });
 
         async function verifyKey(event) {
             event.preventDefault();
@@ -579,8 +664,41 @@
             returnToLanding();
         }
 
+        function syncChips(activeCategory) {
+            document.querySelectorAll('.cat-chip').forEach(chip => {
+                const isSelected = chip.getAttribute('data-chip') === activeCategory;
+                chip.classList.toggle('chip-active', isSelected);
+                if (isSelected) {
+                    chip.classList.remove('text-neutral-300');
+                } else {
+                    chip.classList.add('text-neutral-300');
+                }
+            });
+        }
+
         function filterByCategory(category) {
             document.getElementById('device-filter').value = category;
+            filterResources();
+        }
+
+        function handleSearchInput() {
+            const val = document.getElementById('search-input').value;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', val.length === 0);
+            filterResources();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            filterResources();
+            input.focus();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            document.getElementById('device-filter').value = 'all';
             filterResources();
         }
 
@@ -630,15 +748,17 @@
             const cards = document.querySelectorAll('.resource-card');
             let visibleCount = 0;
 
+            syncChips(categoryFilter);
+
             cards.forEach(card => {
                 const resId = card.getAttribute('data-id');
                 const name = card.getAttribute('data-name');
                 const cardCategory = card.getAttribute('data-category');
                 const fullText = card.textContent.toLowerCase();
-                
+
                 const matchesSearch = name.includes(query) || fullText.includes(query);
-                const matchesCategory = 
-                    categoryFilter === 'all' || 
+                const matchesCategory =
+                    categoryFilter === 'all' ||
                     (categoryFilter === 'saved' && saved.includes(resId)) ||
                     cardCategory === categoryFilter;
 
@@ -651,6 +771,7 @@
             });
 
             document.getElementById('resource-count').textContent = visibleCount;
+            document.getElementById('empty-state').classList.toggle('hidden', visibleCount > 0);
         }
     </script>
 </body>
