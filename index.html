@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="theme-color" content="#000000">
-    <link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_bv32c7bv32c7bv32.jpg">
+    <!-- Favicon: se actualiza automáticamente con LOGO_FILENAME desde el script -->
+    <link id="site-favicon" rel="icon" type="image/jpeg" href="Gemini_Generated_Image_21ieiu21ieiu21ie.jpeg">
     <meta property="og:title" content="X19 Cheats | Panel Oficial">
     <meta property="og:description" content="Panel oficial de herramientas y descargas.">
     <meta property="og:image" content="https://109cheats.github.io/Gemini_Generated_Image_p11i58p11i58p11i.jpg">
@@ -239,8 +240,8 @@
         <header class="border-b border-[#262626] bg-black/85 backdrop-blur-md sticky top-0 z-40">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
                 <div class="flex items-center gap-3 cursor-pointer group" onclick="returnToLanding()">
-                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] group-hover:border-neutral-500 flex items-center justify-center overflow-hidden shadow-md transition-colors">
-                        <img src="image_41901b.png" alt="X19" class="w-full h-full object-cover filter grayscale" onerror="this.parentElement.innerHTML='<span class=\'font-gamer text-white font-black text-base\'>X19</span>'">
+                    <div class="brand-logo-box w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] group-hover:border-neutral-500 flex items-center justify-center overflow-hidden shadow-md transition-colors">
+                        <img src="Gemini_Generated_Image_21ieiu21ieiu21ie.jpeg" alt="X19" class="brand-logo-img w-full h-full object-cover" onerror="handleBrandLogoError(this)">
                     </div>
                     <div>
                         <h1 class="font-gamer text-xl font-bold tracking-wider title-bw leading-none">X19 CHEATS</h1>
@@ -402,8 +403,8 @@
         <header class="border-b border-[#262626] bg-black/90 backdrop-blur-md sticky top-0 z-40">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
                 <div class="flex items-center gap-3 cursor-pointer group" onclick="filterByCategory('all')">
-                    <div class="w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] group-hover:border-neutral-500 flex items-center justify-center overflow-hidden shadow-md transition-colors">
-                        <img src="image_41901b.png" alt="X19" class="w-full h-full object-cover filter grayscale" onerror="this.parentElement.innerHTML='<span class=\'font-gamer text-white font-black text-base\'>X19</span>'">
+                    <div class="brand-logo-box w-10 h-10 rounded-xl bg-[#171717] border border-[#333333] group-hover:border-neutral-500 flex items-center justify-center overflow-hidden shadow-md transition-colors">
+                        <img src="Gemini_Generated_Image_21ieiu21ieiu21ie.jpeg" alt="X19" class="brand-logo-img w-full h-full object-cover" onerror="handleBrandLogoError(this)">
                     </div>
                     <div>
                         <h1 class="font-gamer text-xl font-bold tracking-wider title-bw leading-none">X19 CHEATS</h1>
@@ -654,6 +655,38 @@
 
     <!-- SCRIPT DE CONTROL, VALIDACIÓN DE KEYS Y PROTECCIÓN ANTI-INSPECCIÓN -->
     <script>
+        // Pon aquí el nombre de tu imagen subida a la raíz del repositorio (igual que un favicon)
+        const LOGO_FILENAME = 'Gemini_Generated_Image_21ieiu21ieiu21ie.jpeg';
+
+        function getFaviconMime(filename) {
+            const clean = filename.split('?')[0].toLowerCase();
+            if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+            if (clean.endsWith('.webp')) return 'image/webp';
+            if (clean.endsWith('.svg')) return 'image/svg+xml';
+            return 'image/png';
+        }
+
+        function handleBrandLogoError(imgEl) {
+            const box = imgEl.closest('.brand-logo-box');
+            if (box) {
+                box.innerHTML = "<span class='font-gamer text-white font-black text-base'>X19</span>";
+            }
+        }
+
+        function applyBrandAssets(filename) {
+            if (!filename) return;
+            const favicon = document.getElementById('site-favicon');
+            if (favicon) {
+                favicon.type = getFaviconMime(filename);
+                favicon.href = filename;
+            }
+            document.querySelectorAll('.brand-logo-img').forEach(img => {
+                img.src = filename;
+            });
+        }
+
+        applyBrandAssets(LOGO_FILENAME);
+
         (function () {
             document.addEventListener('contextmenu', function (e) {
                 e.preventDefault();
